@@ -194,7 +194,7 @@
     </div>
 
     <div class="campo">
-      <label for="clienteNombre">Nombre del cliente / empresa</label>
+      <label for="clienteNombre">Nombre del cliente / empresa · Enter para cargar sus datos</label>
       <input type="text" id="clienteNombre" placeholder="Ej: Despacho de Abogados A&amp;O">
     </div>
 
@@ -691,7 +691,37 @@
       return String(t).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
     }
 
-    function aplicarHistorial(registros) {
+    // Varias personas/empresas pueden coincidir con lo escrito: se agrupan por documento (o por nombre).
+    function agruparClientes(registros) {
+      const grupos = new Map();
+      registros.forEach((r) => {
+        const doc = String(r.documento || '').replace(/[^0-9A-Za-z]/g, '').toUpperCase();
+        const clave = doc || ('n:' + String(r.cliente || '').trim().toLowerCase());
+        if (!grupos.has(clave)) grupos.set(clave, []);
+        grupos.get(clave).push(r);
+      });
+      return [...grupos.values()];
+    }
+
+    function mostrarElegirCliente(grupos) {
+      const botones = grupos.map((g, i) => {
+        const r = g[g.length - 1];
+        return '<li><button type="button" class="btn-secundario" data-elegir="' + i + '">' + escaparHtml(r.cliente) + (r.documento ? ' · ' + escaparHtml(r.documento) : '') + '</button> <span>' + g.length + ' pago' + (g.length > 1 ? 's' : '') + '</span></li>';
+      }).join('');
+      mostrarHistorial('Hay varios clientes que coinciden. Elegí uno:<ul>' + botones + '</ul>');
+      cajaHistorial.querySelectorAll('[data-elegir]').forEach((b) => b.addEventListener('click', () => {
+        const grupo = grupos[Number(b.dataset.elegir)];
+        const doc = grupo[grupo.length - 1].documento;
+        // Con documento se vuelve a buscar por él, para sumar también los pagos hechos con otro nombre o email.
+        if (doc) buscarHistorial('documento', doc, true); else aplicarHistorial(grupo);
+      }));
+    }
+
+    function aplicarHistorial(registros, puedeElegir) {
+      if (puedeElegir) {
+        const grupos = agruparClientes(registros);
+        if (grupos.length > 1) { mostrarElegirCliente(grupos); return; }
+      }
       if (!registros.length) {
         if (pagoPrevioAutocompletado) { inputYaPagado.value = '0'; pagoPrevioAutocompletado = false; calcularYMostrar(); }
         mostrarHistorial('Sin pagos anteriores registrados para este cliente.');
@@ -711,6 +741,9 @@
       rellenar('clienteNombre', ultimo.cliente);
       rellenar('clienteDoc', ultimo.documento);
       rellenar('clienteEmail', ultimo.email);
+      if (ultimo.ciudad) selectLugar.value = ultimo.ciudad;
+      const selectMedio = document.getElementById('medioPago');
+      if (ultimo.medioPago && [...selectMedio.options].some((o) => o.value === ultimo.medioPago)) selectMedio.value = ultimo.medioPago;
       validarDocActual();
 
       const lista = delProyecto.map((r) => '<li>' + escaparHtml(r.numero) + ' · ' + fechaLegible(r.fecha) + ' · ' + formatoMonto(r.importe, r.moneda) + (r.medioPago ? ' (' + escaparHtml(r.medioPago) + ')' : '') + '</li>').join('');
@@ -733,23 +766,33 @@
       mostrarHistorial('<strong>' + escaparHtml(ultimo.cliente) + '</strong> ya pagó <strong>' + formatoMonto(pagado, ultimo.moneda) + '</strong> de ' + formatoMonto(ultimo.total, ultimo.moneda) + ' por «' + escaparHtml(ultimo.concepto) + '». Saldo: ' + formatoMonto(saldo, ultimo.moneda) + '. Datos cargados.<ul>' + lista + '</ul>');
     }
 
-    async function buscarHistorial(campo, valor) {
+    async function buscarHistorial(campo, valor, forzar) {
       valor = (valor || '').trim();
       if (!historialActivo() || valor.length < 3) return;
       if (campo === 'email' && !emailValido(valor)) return;
       const clave = campo + ':' + valor.toLowerCase();
-      if (clave === ultimaBusqueda) return;
+      if (clave === ultimaBusqueda && !forzar) return;
       ultimaBusqueda = clave;
       mostrarHistorial('Buscando pagos anteriores…');
       try {
         const datos = await llamarHistorial('/buscar', { campo, valor });
-        aplicarHistorial(datos.registros || []);
+        aplicarHistorial(datos.registros || [], campo === 'cliente');
       } catch (e) {
         ultimaBusqueda = '';
         mostrarHistorial('No se pudo consultar el historial: ' + escaparHtml(e.message) + '.', true);
       }
     }
     document.getElementById('clienteNombre').addEventListener('change', (e) => buscarHistorial('cliente', e.target.value));
+    // Enter en el nombre: busca ya (sin esperar a salir del campo) y rellena el resto con los pagos anteriores.
+    document.getElementById('clienteNombre').addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter') return;
+      e.preventDefault();
+      if (!historialActivo()) {
+        mostrarHistorial('El historial no está activado: escribí la clave en «Historial de pagos (Airtable)», al final de la página.', true);
+        return;
+      }
+      buscarHistorial('cliente', e.target.value, true);
+    });
     inputDoc.addEventListener('change', (e) => buscarHistorial('documento', e.target.value));
     inputEmail.addEventListener('change', (e) => buscarHistorial('email', e.target.value));
 
