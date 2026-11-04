@@ -642,7 +642,8 @@
       }
       html += '<div class="fila-resumen"><span class="k">Total del proyecto</span><span>' + formatoMonto(c.totalProyecto, c.moneda) + '</span></div>';
       if (c.yaPagado > 0) {
-        html += '<div class="fila-resumen"><span class="k">Ya pagado</span><span>' + formatoMonto(c.yaPagado, c.moneda) + '</span></div>';
+        html += '<div class="fila-resumen"><span class="k">Ya pagado antes</span><span>' + formatoMonto(c.yaPagado, c.moneda) + '</span></div>';
+        html += '<div class="fila-resumen"><span class="k">Total pagado con este cobro</span><span>' + formatoMonto(c.yaPagado + c.importeComprobante, c.moneda) + '</span></div>';
       }
       if (c.quedaSaldo) {
         html += '<div class="fila-resumen"><span class="k">Saldo pendiente después de este pago</span><span>' + formatoMonto(c.saldoPendiente, c.moneda) + '</span></div>';
@@ -936,6 +937,7 @@
       resumen += '<div class="linea destacada"><span>Total del proyecto</span><span>' + formatoMonto(c.totalProyecto, c.moneda) + '</span></div>';
       if (c.yaPagado > 0) {
         resumen += '<div class="linea"><span>Pagado anteriormente</span><span>' + formatoMonto(c.yaPagado, c.moneda) + '</span></div>';
+        resumen += '<div class="linea"><span>Total pagado con este comprobante</span><span>' + formatoMonto(c.yaPagado + c.importeComprobante, c.moneda) + '</span></div>';
       }
       resumen += '<div class="linea"><span>Tipo de pago</span><span>' + document.getElementById('medioPago').value + '</span></div>';
       if (c.quedaSaldo) {
