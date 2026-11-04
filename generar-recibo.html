@@ -471,13 +471,23 @@
       return pais === 'UY' ? validarDocumentoUy(valor) : validarDocumentoEs(valor);
     }
 
-    function claveContador(pais) { return 'renueva_comprobante_num_' + pais; }
+    // N° = país + fecha del comprobante (UY-20261104). Si ya se hizo otro ese día en este
+    // navegador, se le agrega un correlativo (UY-20261104-2) para que no se repita.
+    // Fecha de hoy en la hora del navegador (toISOString usa UTC: en Uruguay, de noche, daba el día siguiente).
+    function hoyLocal() {
+      const d = new Date();
+      return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    }
+    function fechaCompacta() {
+      return (document.getElementById('fecha').value || hoyLocal()).replace(/-/g, '');
+    }
+    function claveDelDia(pais) { return 'renueva_comprobante_dia_' + pais + '_' + fechaCompacta(); }
 
     function sugerirNumero(pais) {
-      const guardado = parseInt(localStorage.getItem(claveContador(pais)) || '0', 10);
-      const siguiente = guardado + 1;
-      const anio = new Date().getFullYear();
-      return pais + '-' + anio + '-' + String(siguiente).padStart(3, '0');
+      let hechos = 0;
+      try { hechos = parseInt(localStorage.getItem(claveDelDia(pais)) || '0', 10); } catch (e) {}
+      const base = pais + '-' + fechaCompacta();
+      return hechos > 0 ? base + '-' + (hechos + 1) : base;
     }
 
     let ivaEditadoManualmente = false;
@@ -566,7 +576,10 @@
     document.getElementById('monto').addEventListener('input', calcularYMostrar);
     selectMoneda.addEventListener('change', calcularYMostrar);
 
-    document.getElementById('fecha').value = new Date().toISOString().slice(0, 10);
+    document.getElementById('fecha').value = hoyLocal();
+    document.getElementById('fecha').addEventListener('change', () => {
+      if (!numeroEditadoManualmente) inputNumero.value = sugerirNumero(paisActual());
+    });
 
     function formatoPorcentaje(p) {
       return p.toLocaleString('es-UY', { maximumFractionDigits: 2 }) + '%';
@@ -866,7 +879,7 @@
       const concepto = document.getElementById('concepto').value.trim();
       const c = calcular();
 
-      document.getElementById('pdfNumeroFecha').textContent = 'N° ' + numero + '  ·  ' + fecha;
+      document.getElementById('pdfNumeroFecha').textContent = 'N° ' + numero;
       document.getElementById('pdfClienteNombre').textContent = nombreCliente || '—';
       document.getElementById('pdfClienteDoc').textContent = (CONFIG_PAIS[pais].labelDoc + ': ' + (doc || '—'));
       document.getElementById('pdfClienteEmail').textContent = email || '';
@@ -1039,8 +1052,11 @@
       });
 
       const pais = paisActual();
-      const guardado = parseInt(localStorage.getItem(claveContador(pais)) || '0', 10);
-      localStorage.setItem(claveContador(pais), String(guardado + 1));
+      try {
+        const hechos = parseInt(localStorage.getItem(claveDelDia(pais)) || '0', 10);
+        localStorage.setItem(claveDelDia(pais), String(hechos + 1));
+      } catch (e) {}
+      if (!numeroEditadoManualmente) inputNumero.value = sugerirNumero(pais);
 
       btnGenerar.disabled = false;
       btnGenerar.textContent = 'Descargar comprobante en PDF';
