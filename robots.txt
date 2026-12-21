@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /deposito-de-la-fe/
 
 Sitemap: https://renuevasmart.com/sitemap.xml
