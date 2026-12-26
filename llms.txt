@@ -10,6 +10,7 @@ Datos de contacto: contacto@renuevasmart.com · WhatsApp +34 602 555 026 (Españ
 - [Precios](https://renuevasmart.com/precio-rediseno-web.html): rangos de 400 a 2.200 € + IVA según el tamaño de la web. Ver también [pricing.md](https://renuevasmart.com/pricing.md).
 - [Quiénes somos](https://renuevasmart.com/quienes-somos.html): quién está detrás de Renueva Smart y qué se publica con datos verificables.
 - [Caso real: notaría Acosta Pastore](https://renuevasmart.com/caso-acosta-pastore.html)
+- [Ejemplos de páginas web por sector](https://renuevasmart.com/muestras.html): demos navegables en ordenador y móvil.
 - [Contacto](https://renuevasmart.com/contacto.html)
 
 ## Diseño web por sector
@@ -19,8 +20,8 @@ Datos de contacto: contacto@renuevasmart.com · WhatsApp +34 602 555 026 (Españ
 - [Inmobiliarias](https://renuevasmart.com/inmobiliarias.html)
 - [Clínicas dentales](https://renuevasmart.com/clinicas-dentales.html)
 - [Clínicas estéticas](https://renuevasmart.com/clinicas-esteticas.html)
-- [Otros profesionales: psicólogos, fisioterapeutas, arquitectos, veterinarias y academias](https://renuevasmart.com/blog/index.html#otros-profesionales)
-- [Comercios y pymes: tiendas de ropa, jugueterías, tiendas de mascotas, ópticas y peluquerías](https://renuevasmart.com/blog/index.html#comercios)
+- [Otros profesionales: psicólogos, fisioterapeutas, arquitectos, veterinarias y academias](https://renuevasmart.com/blog/#otros-profesionales)
+- [Comercios y pymes: tiendas de ropa, jugueterías, tiendas de mascotas, ópticas y peluquerías](https://renuevasmart.com/blog/#comercios)
 
 ## Guías del blog
 - [Cuánto cuesta una web para un despacho de abogados](https://renuevasmart.com/blog/cuanto-cuesta-web-despacho-abogados.html)
