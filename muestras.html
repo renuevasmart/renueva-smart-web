@@ -172,6 +172,12 @@
 
   /* CTA */
   .cta { max-width: 1280px; margin: 0 auto clamp(56px, 8vw, 100px); padding: 0 var(--gutter); }
+  .guia { padding-bottom: clamp(64px, 9vw, 120px); }
+  .guia h2 { font-size: clamp(28px, 4vw, 40px); margin-bottom: 16px; }
+  .guia p, .guia li { color: var(--color-text-secondary); font-size: 17px; line-height: 1.65; max-width: 68ch; }
+  .guia ul { padding-left: 20px; margin: 18px 0; display: grid; gap: 12px; }
+  .guia strong { color: var(--color-text-primary); }
+  .guia a { color: var(--color-brand-texto); text-underline-offset: 3px; }
   .cta-caja { background: linear-gradient(135deg, #1a1208, var(--color-bg-secondary) 55%); border: 1px solid rgba(255,106,0,.25); border-radius: var(--radius-3xl); padding: clamp(32px, 6vw, 72px); display: grid; gap: 20px; }
   .cta h2 { font-size: clamp(30px, 4.5vw, 52px); max-width: 18ch; }
   .cta p { color: var(--color-text-secondary); max-width: 58ch; margin: 0; font-size: 17px; }
@@ -216,11 +222,101 @@
     <h2 id="indice-titulo">Índice</h2>
     <div class="filtros" id="filtros" role="group" aria-label="Filtrar por objetivo"></div>
   </div>
-  <ol class="indice" id="lista-indice"></ol>
+  <!-- Copia estática del índice para buscadores sin JavaScript; el script la regenera a partir de DEMOS. -->
+  <ol class="indice" id="lista-indice">
+  <li data-obj="Citas"><a href="#clinica">
+    <span class="ind-num">01</span>
+    <span class="ind-nombre">Clínica Sanitos</span>
+    <span class="ind-nicho">Clínica / medicina hiperbárica</span>
+    <span class="tag">Citas</span>
+    <span class="ind-flecha" aria-hidden="true">→</span>
+  </a></li>
+  <li data-obj="Ventas"><a href="#chuches-largo">
+    <span class="ind-num">02</span>
+    <span class="ind-nombre">Chiches · La historia</span>
+    <span class="ind-nicho">Golosinas artesanas · versión larga</span>
+    <span class="tag">Ventas</span>
+    <span class="ind-flecha" aria-hidden="true">→</span>
+  </a></li>
+  <li data-obj="Consultas"><a href="#escribania">
+    <span class="ind-num">03</span>
+    <span class="ind-nombre">Escribanía Acosta Pastore</span>
+    <span class="ind-nicho">Escribanía / notaría</span>
+    <span class="tag">Consultas</span>
+    <span class="ind-flecha" aria-hidden="true">→</span>
+  </a></li>
+  <li data-obj="Consultas"><a href="#abogados">
+    <span class="ind-num">04</span>
+    <span class="ind-nombre">Rivas &amp; Ortega Abogados</span>
+    <span class="ind-nicho">Despacho de abogados</span>
+    <span class="tag">Consultas</span>
+    <span class="ind-flecha" aria-hidden="true">→</span>
+  </a></li>
+  <li data-obj="Presupuesto"><a href="#trofeos">
+    <span class="ind-num">05</span>
+    <span class="ind-nombre">Trofeos Podio</span>
+    <span class="ind-nicho">Trofeos y medallas</span>
+    <span class="tag">Presupuesto</span>
+    <span class="ind-flecha" aria-hidden="true">→</span>
+  </a></li>
+  <li data-obj="Consultas"><a href="#caballo">
+    <span class="ind-num">06</span>
+    <span class="ind-nombre">Pelaje</span>
+    <span class="ind-nicho">Moda / ropa de campo</span>
+    <span class="tag">Consultas</span>
+    <span class="ind-flecha" aria-hidden="true">→</span>
+  </a></li>
+  <li data-obj="Visitas"><a href="#bulgaria">
+    <span class="ind-num">07</span>
+    <span class="ind-nombre">Sabores de Bulgaria</span>
+    <span class="ind-nicho">Tienda de alimentación</span>
+    <span class="tag">Visitas</span>
+    <span class="ind-flecha" aria-hidden="true">→</span>
+  </a></li>
+  <li data-obj="Consultas"><a href="#muebles">
+    <span class="ind-num">08</span>
+    <span class="ind-nombre">Madefam</span>
+    <span class="ind-nicho">Carpintería / muebles de estilo</span>
+    <span class="tag">Consultas</span>
+    <span class="ind-flecha" aria-hidden="true">→</span>
+  </a></li>
+  <li data-obj="Consultas"><a href="#miguelangel">
+    <span class="ind-num">09</span>
+    <span class="ind-nombre">Miguel Ángel</span>
+    <span class="ind-nicho">Artista / obra por encargo</span>
+    <span class="tag">Consultas</span>
+    <span class="ind-flecha" aria-hidden="true">→</span>
+  </a></li>
+  <li data-obj="Consultas"><a href="#sapientiae">
+    <span class="ind-num">10</span>
+    <span class="ind-nombre">Sapientiae</span>
+    <span class="ind-nicho">Estudio de diseño / marcas</span>
+    <span class="tag">Consultas</span>
+    <span class="ind-flecha" aria-hidden="true">→</span>
+  </a></li>
+  <li data-obj="Visitas"><a href="#inmobiliaria">
+    <span class="ind-num">11</span>
+    <span class="ind-nombre">Habitat Inmobiliaria</span>
+    <span class="ind-nicho">Inmobiliaria</span>
+    <span class="tag">Visitas</span>
+    <span class="ind-flecha" aria-hidden="true">→</span>
+  </a></li>
+  </ol>
 </section>
 
 <section class="seccion">
   <div class="fichas" id="fichas"></div>
+</section>
+
+<section class="seccion guia" aria-labelledby="guia-titulo">
+  <h2 id="guia-titulo">Qué mirar en un ejemplo de página web</h2>
+  <p>No te quedes solo con los colores. Un buen ejemplo es el que consigue lo mismo que necesita tu negocio:</p>
+  <ul>
+    <li><strong>Que te pidan cita.</strong> Mira si se puede reservar sin llamar y si el botón está siempre a mano. Es lo que buscamos en webs para <a href="clinicas-dentales.html">clínicas dentales</a> y <a href="clinicas-esteticas.html">clínicas de estética</a>.</li>
+    <li><strong>Que te consulten.</strong> Mira si queda claro quién te atiende y en qué te puede ayudar. Pesa mucho en <a href="abogados.html">despachos de abogados</a>, <a href="notarias.html">notarías</a>, <span data-no-swap><a href="escribanias.html">escribanías</a></span> y <a href="gestorias.html">gestorías</a>.</li>
+    <li><strong>Que visiten tu local o un inmueble.</strong> Mira si encuentras en segundos el horario, el mapa y el teléfono. Es clave en comercios de barrio e <a href="inmobiliarias.html">inmobiliarias</a>.</li>
+  </ul>
+  <p>Prueba cada demo también en el formato móvil: es donde la verá la mayoría de tus clientes. Y si quieres hacerte una idea del presupuesto, tienes los rangos en la <a href="precio-rediseno-web.html">página de precios</a>.</p>
 </section>
 
 <section class="cta">

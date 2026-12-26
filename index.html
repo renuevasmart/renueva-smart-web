@@ -816,7 +816,7 @@
           <p>Tiendas de ropa, jugueterías, tiendas de mascotas, ópticas y peluquerías: una web escaparate que lleva al cliente a tu local o a tu WhatsApp.</p>
         </a>
       </div>
-      <p class="sectores-mas reveal">Guías por sector: <a href="blog/pagina-web-psicologos.html">psicólogos</a> · <a href="blog/pagina-web-fisioterapeutas.html">fisioterapeutas</a> · <a href="blog/pagina-web-arquitectos.html">arquitectos</a> · <a href="blog/pagina-web-clinica-veterinaria.html">veterinarias</a> · <a href="blog/pagina-web-academia.html">academias</a> · <a href="blog/pagina-web-tienda-de-ropa.html">tiendas de ropa</a> · <a href="blog/pagina-web-jugueteria.html">jugueterías</a> · <a href="blog/pagina-web-tienda-de-mascotas.html">tiendas de mascotas</a> · <a href="blog/pagina-web-optica.html">ópticas</a> · <a href="blog/pagina-web-peluqueria.html">peluquerías</a></p>
+      <p class="sectores-mas reveal">Guías por sector: <a href="blog/pagina-web-psicologos.html">psicólogos</a> · <a href="blog/pagina-web-fisioterapeutas.html">fisioterapeutas</a> · <a href="blog/pagina-web-arquitectos.html">arquitectos</a> · <a href="blog/pagina-web-clinica-veterinaria.html">veterinarias</a> · <a href="blog/pagina-web-academia.html">academias</a> · <a href="blog/pagina-web-tienda-de-ropa.html">tiendas de ropa</a> · <a href="blog/pagina-web-jugueteria.html">jugueterías</a> · <a href="blog/pagina-web-tienda-de-mascotas.html">tiendas de mascotas</a> · <a href="blog/pagina-web-optica.html">ópticas</a> · <a href="blog/pagina-web-peluqueria.html">peluquerías</a><span data-region="rp" data-no-swap> · <a href="escribanias.html">escribanías de Uruguay y Argentina</a></span></p>
     </div>
   </section>
 
@@ -1156,8 +1156,16 @@
       nodos.forEach((n) => { n.textContent = reemplazar(n.textContent); });
     }
     function aplicarSegun(variante) {
-      if (variante === 'voseo') aplicarVariante(TEXTO_VOSEO);
-      else if (variante === 'espana') { aplicarVariante(TEXTO_ESPANA); aplicarTerminologiaEspana(); }
+      if (variante === 'voseo') {
+        aplicarVariante(TEXTO_VOSEO);
+        /* En el Río de la Plata, la tarjeta del sector lleva a la página de escribanías (US$ y voseo). */
+        document.querySelectorAll('a.sector-tarjeta[href="notarias.html"]').forEach((el) => { el.href = 'escribanias.html'; });
+      }
+      else if (variante === 'espana') {
+        aplicarVariante(TEXTO_ESPANA);
+        aplicarTerminologiaEspana();
+        document.querySelectorAll('[data-region="rp"]').forEach((el) => { el.style.display = 'none'; });
+      }
       /* "neutro": no hace falta nada, es el texto ya presente en el HTML */
     }
 
