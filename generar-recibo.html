@@ -797,18 +797,34 @@
     inputDoc.addEventListener('change', (e) => buscarHistorial('documento', e.target.value));
     inputEmail.addEventListener('change', (e) => buscarHistorial('email', e.target.value));
 
+    function blobABase64(blob) {
+      // El Worker necesita el PDF como texto (JSON) para subirlo a R2; FileReader en data: URL
+      // lo da ya en base64 tras la coma.
+      return new Promise((resolve, reject) => {
+        const lector = new FileReader();
+        lector.onload = () => resolve(String(lector.result).split(',')[1] || '');
+        lector.onerror = () => reject(new Error('No se pudo leer el PDF'));
+        lector.readAsDataURL(blob);
+      });
+    }
+
     async function registrarEnHistorial(c, datos) {
       if (!historialActivo()) return '';
       try {
+        let pdfBase64;
+        if (datos.pdfBlob) {
+          try { pdfBase64 = await blobABase64(datos.pdfBlob); } catch (e) { /* se registra igual, sin PDF */ }
+        }
         await llamarHistorial('/registrar', { comprobante: {
           numero: datos.numero, fecha: document.getElementById('fecha').value, cliente: datos.nombreCliente,
           documento: datos.doc, email: datos.email, pais: paisActual(), ciudad: document.getElementById('lugar').value.trim(),
           moneda: c.moneda, concepto: datos.concepto, base: c.base, ivaPct: c.ivaRate, total: c.totalProyecto,
           pagadoAntes: c.yaPagado, importe: c.importeComprobante, saldo: c.saldoPendiente,
           medioPago: document.getElementById('medioPago').value, modalidad: c.modalidad,
+          pdfBase64, pdfNombre: datos.pdfNombre,
         } });
         ultimaBusqueda = '';
-        return ' Registrado en el historial.';
+        return pdfBase64 ? ' Registrado en el historial, con el PDF guardado.' : ' Registrado en el historial.';
       } catch (e) {
         return ' No se pudo registrar en el historial (' + e.message + ').';
       }
@@ -1094,6 +1110,7 @@
         doc: document.getElementById('clienteDoc').value.trim(),
         email: emailOk ? email : '',
         concepto: document.getElementById('concepto').value.trim(),
+        pdfBlob: blob, pdfNombre: nombreArchivo,
       });
 
       const pais = paisActual();
